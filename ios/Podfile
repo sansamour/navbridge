@@ -39,7 +39,7 @@ post_install do |installer|
       # permission_handler: only the permissions the app uses
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] += [
-        'PERMISSION_LOCATION=1', 'PERMISSION_LOCATION_WHENINUSE=0', 'PERMISSION_BLUETOOTH=1',
+        'PERMISSION_LOCATION=1', 'PERMISSION_LOCATION_WHENINUSE=1', 'PERMISSION_BLUETOOTH=1',
         'PERMISSION_MICROPHONE=1', 'PERMISSION_SPEECH_RECOGNIZER=1', 'PERMISSION_NOTIFICATIONS=1',
       ]
     end
