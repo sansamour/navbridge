@@ -21,12 +21,12 @@ jobs:
         run: |
           set -o pipefail
           flutter build ios --release --no-codesign 2>&1 | tee build.log
-      - name: Show build errors as annotations (job logs need a login, annotations do not)
+      - name: Show build errors as one annotation (job logs need a login, annotations do not)
         if: failure()
         run: |
-          grep -nE "error:|Error:|ERROR|fatal|failed|Failed|exception|Exception|requires|not found|Undefined" build.log | grep -v "^.*warning:" | tail -40 > err.txt || true
-          tail -25 build.log >> err.txt
-          while IFS= read -r l; do echo "::error::${l:0:900}"; done < err.txt
+          { grep -E "Error \(Xcode\)|error:|ERROR:|Exception|fatal|Undefined symbol|requires a higher|could not find|No such module" build.log | grep -v "warning:" | sort -u | head -60; echo "----- tail -----"; tail -40 build.log; } > err.txt || true
+          msg=$(sed -e 's/%/%25/g' err.txt | cut -c1-400 | awk '{printf "%s%%0A", $0}')
+          echo "::error title=build errors::${msg}"
       - name: Package unsigned .ipa
         run: |
           mkdir -p Payload
