@@ -514,7 +514,8 @@ extension _NavBars on _NavigationPageState {
               onProfile: _setRouteProfile,
               onStart: _startNavigation,
               onClear: _exitNavigation,
-              onSimulate: kIsWeb ? _startSimulation : null,
+              // HL365 fork: also on phones, to test the ESP32 display without driving.
+              onSimulate: _startSimulation,
               onExportGpx: _exportRouteGpx,
               onExportKml: _exportRouteKmlKmz,
               onDownloadMap: _downloadRouteMap,
