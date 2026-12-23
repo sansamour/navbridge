@@ -132,31 +132,31 @@ class NavTileServer {
       case 'carto-light':
         return [
           appendCartoApiKey(
-            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://d.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            'https://d.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png',
           ),
         ];
       case 'carto-dark':
         return [
           appendCartoApiKey(
-            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+            'https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
           ),
         ];
       case 'vietmap':
@@ -171,16 +171,16 @@ class NavTileServer {
         final style = nightMode ? 'dark_all' : 'rastertiles/voyager';
         return [
           appendCartoApiKey(
-            'https://a.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png',
+            'https://a.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://b.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png',
+            'https://b.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://c.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png',
+            'https://c.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png',
           ),
           appendCartoApiKey(
-            'https://d.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png',
+            'https://d.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png',
           ),
         ];
     }

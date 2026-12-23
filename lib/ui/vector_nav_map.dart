@@ -1218,10 +1218,10 @@ class _VectorNavMapState extends State<VectorNavMap>
 
   /// All four CARTO subdomains, with `{s}` expanded to real hosts for MapLibre.
   List<String> _carto(String style) => [
-    appendCartoApiKey('https://a.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png'),
-    appendCartoApiKey('https://b.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png'),
-    appendCartoApiKey('https://c.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png'),
-    appendCartoApiKey('https://d.basemaps.cartocdn.com/$style/{z}/{x}/{y}.png'),
+    appendCartoApiKey('https://a.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png'),
+    appendCartoApiKey('https://b.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png'),
+    appendCartoApiKey('https://c.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png'),
+    appendCartoApiKey('https://d.basemaps.cartocdn.com/$style/{z}/{x}/{y}@2x.png'),
   ];
 
   /// Real dark-map theme for the vector style (used when [widget.nightMode]).

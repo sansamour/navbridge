@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]   # macos-14 is retired; macos-15-intel queued > 6 min on 23/12
+        os: [macos-15-intel, macos-15]   # macos-14 retired; intel built OK 23/12 21:14
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:

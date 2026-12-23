@@ -868,10 +868,10 @@ class _NavigationPageState extends State<NavigationPage>
   static const Map<String, String> _tileLayers = {
     'osm': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     'carto':
-        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
     'carto-light':
-        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-    'carto-dark': 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png',
+    'carto-dark': 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
     'topo': 'https://tile.opentopomap.org/{z}/{x}/{y}.png',
     'esri':
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -887,7 +887,7 @@ class _NavigationPageState extends State<NavigationPage>
     // getter below fills it in once the token exists (see GoogleTileConfig).
     // Billed: 100k tile requests/month free, then $0.60/1,000.
     'vector':
-        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+        'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
   };
 
   /// Raster basemap URL for the active source — NEVER null.
