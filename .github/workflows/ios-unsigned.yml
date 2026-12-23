@@ -18,7 +18,15 @@ jobs:
         run: flutter --version && xcodebuild -version
       - run: flutter pub get
       - name: Build (no codesign)
-        run: flutter build ios --release --no-codesign
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee build.log
+      - name: Show build errors as annotations (job logs need a login, annotations do not)
+        if: failure()
+        run: |
+          grep -nE "error:|Error:|ERROR|fatal|failed|Failed|exception|Exception|requires|not found|Undefined" build.log | grep -v "^.*warning:" | tail -40 > err.txt || true
+          tail -25 build.log >> err.txt
+          while IFS= read -r l; do echo "::error::${l:0:900}"; done < err.txt
       - name: Package unsigned .ipa
         run: |
           mkdir -p Payload
