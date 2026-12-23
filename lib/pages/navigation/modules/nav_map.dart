@@ -795,6 +795,10 @@ extension _NavMap on _NavigationPageState {
       'esri': 'ESRI Satellite',
       'topo': 'OpenTopoMap',
       if (GoogleTileConfig.hasKey) 'google': 'Google Maps',
+      // HL365 fork: CARTO here too (sharp @2x tiles, faster than OSM's polite pacing).
+      'carto': 'CARTO Voyager',
+      'carto-light': 'CARTO Sáng',
+      'carto-dark': 'CARTO Tối',
     };
     return PopupMenuButton<String>(
       tooltip: _offline
