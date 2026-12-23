@@ -6,7 +6,7 @@ on:
     branches: [hl365-ios]
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # macos-latest (arm64) sat in the queue 15 min and was dropped, 23/12/2026
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
