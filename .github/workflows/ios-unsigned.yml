@@ -6,7 +6,13 @@ on:
     branches: [hl365-ios]
 jobs:
   build:
-    runs-on: macos-15-intel   # macos-latest (arm64) sat in the queue 15 min and was dropped, 23/12/2026
+    # Two runner types at once: on 23/12/2026 macos-latest (arm64) and later macos-15-intel were each
+    # "not acquired" after 15 min. Public repo = free; use whichever artifact finishes.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +41,6 @@ jobs:
           ls -la navbridge-ios-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: navbridge-ios-unsigned
+          name: navbridge-ios-unsigned-${{ matrix.os }}
           path: navbridge-ios-unsigned.ipa
           retention-days: 14
