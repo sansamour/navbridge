@@ -46,7 +46,6 @@ dependencies:
   url_launcher: ^6.3.0
   # Real Vietmap turn-by-turn navigation (official Vietmap Flutter SDK —
   # wraps the native Vietmap navigation AARs; needs VIETMAP_API_KEY).
-  vietmap_flutter_navigation: ^4.2.0
   # Keep navigation alive in the background (Google-Maps style foreground
   # service + live notification) while the app is backgrounded / screen off.
   flutter_foreground_task: ^8.12.0
